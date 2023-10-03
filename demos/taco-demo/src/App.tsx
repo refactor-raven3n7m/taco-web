@@ -16,7 +16,7 @@ import { Encrypt } from './Encrypt';
 import { Spinner } from './Spinner';
 
 export default function App() {
-  const { activateBrowserWallet, deactivate, account, switchNetwork } =
+  const { activateBrowserWallet, deactivate, account, switchNetwork, chainId } =
     useEthers();
 
   const [loading, setLoading] = useState(false);
@@ -37,6 +37,8 @@ export default function App() {
     }
     setLoading(true);
 
+    await switchNetwork(Mumbai.chainId);
+
     const provider = new ethers.providers.Web3Provider(window.ethereum);
     const ritualId = 2; // Replace with your own ritual ID
     const encryptedMessage = await encrypt(
@@ -44,7 +46,7 @@ export default function App() {
       message,
       condition,
       ritualId,
-      provider.getSigner()
+      provider.getSigner(),
     );
 
     setEncryptedMessage(encryptedMessage);
