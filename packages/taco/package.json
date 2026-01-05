@@ -46,12 +46,12 @@
     "@nucypher/shared": "workspace:*",
     "@nucypher/taco-auth": "workspace:*",
     "ethers": "^5.8.0",
-    "semver": "^7.7.1",
+    "semver": "^7.7.3",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@nucypher/test-utils": "workspace:*",
-    "@types/semver": "^7.7.0",
+    "@types/semver": "^7.7.1",
     "dotenv": "^16.4.7",
     "glob": "^11.0.1",
     "modified-zod2md": "0.1.5-modified.4"
